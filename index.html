@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>古韵新创 · 北京系列研学产品</title>
+<style>
+:root {
+  --red: #B22222; --red-dark: #8B1A1A; --red-light: #D44646;
+  --gold: #C9A84C; --gold-light: #E8D48B; --gold-dark: #A68A3C;
+  --bg: #FFF8F0; --bg-card: #FFFFFF; --bg-dark: #1A1A1A;
+  --text: #2C2C2C; --text-light: #666; --text-muted: #999;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+  --radius: 16px; --radius-sm: 10px;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif; background: var(--bg); color: var(--text); line-height:1.7; }
+a { text-decoration:none; color:inherit; }
+
+/* Header */
+header { background: linear-gradient(135deg, var(--red-dark) 0%, var(--red) 40%, #5C0A0A 100%); color:#fff; padding:20px 0; position:sticky; top:0; z-index:100; box-shadow:0 4px 20px rgba(0,0,0,0.3); }
+.header-inner { max-width:1200px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.logo { font-size:1.6rem; font-weight:900; letter-spacing:2px; }
+.logo span { color:var(--gold-light); }
+.lang-switch { display:flex; gap:4px; background:rgba(255,255,255,0.12); border-radius:30px; padding:3px; }
+.lang-btn { padding:7px 16px; border-radius:28px; border:none; cursor:pointer; font-size:0.85rem; font-weight:600; background:transparent; color:rgba(255,255,255,0.75); transition:var(--transition); white-space:nowrap; }
+.lang-btn:hover { color:#fff; background:rgba(255,255,255,0.1); }
+.lang-btn.active { background:#fff; color:var(--red); box-shadow:0 2px 8px rgba(0,0,0,0.15); }
+
+/* Hero */
+.hero { background: linear-gradient(180deg, #3D0A0A 0%, var(--red-dark) 30%, var(--red) 100%); color:#fff; text-align:center; padding:48px 24px 56px; position:relative; overflow:hidden; }
+.hero::before { content:''; position:absolute; top:0; left:0; right:0; bottom:0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><pattern id="p" patternUnits="userSpaceOnUse" width="60" height="60"><circle cx="2" cy="2" r="1.5" fill="rgba(255,255,255,0.04)"/></pattern><rect width="100" height="100" fill="url(%23p)"/></svg>'); }
+.hero-content { position:relative; z-index:1; max-width:800px; margin:0 auto; }
+.hero-tag { font-size:0.85rem; letter-spacing:6px; text-transform:uppercase; opacity:0.8; margin-bottom:12px; }
+.hero h1 { font-size:3.2rem; font-weight:900; letter-spacing:8px; margin-bottom:8px; text-shadow:0 2px 12px rgba(0,0,0,0.3); }
+.hero h1 span { color:var(--gold-light); }
+.hero .subtitle { font-size:1.1rem; letter-spacing:10px; opacity:0.85; }
+
+/* Section */
+.section { max-width:1200px; margin:0 auto; padding:40px 24px; }
+.section-title { text-align:center; font-size:1.8rem; font-weight:800; color:var(--red-dark); margin-bottom:8px; position:relative; }
+.section-title::after { content:''; display:block; width:60px; height:3px; background:var(--gold); margin:12px auto 0; border-radius:3px; }
+
+/* Overview */
+.overview { text-align:center; }
+.overview-text { max-width:800px; margin:0 auto 24px; color:var(--text-light); font-size:1.02rem; line-height:1.9; }
+.subsidy-box { display:inline-block; background:linear-gradient(135deg, #FFF8E1, #FFF3CD); border:2px solid var(--gold); border-radius:var(--radius-sm); padding:16px 28px; margin-bottom:28px; text-align:left; max-width:750px; }
+.subsidy-box .icon { font-size:1.3rem; }
+.subsidy-box strong { color:var(--red-dark); }
+
+/* Overview Table */
+.ov-table-wrapper { overflow-x:auto; margin:0 auto 24px; max-width:1000px; }
+.ov-table { width:100%; border-collapse:collapse; font-size:0.92rem; background:#fff; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+.ov-table th { background:var(--red); color:#fff; padding:12px 14px; font-weight:700; white-space:nowrap; }
+.ov-table td { padding:10px 14px; border-bottom:1px solid #f0f0f0; text-align:center; }
+.ov-table tr:last-child td { border-bottom:none; }
+.ov-table .route-name { font-weight:700; color:var(--red-dark); }
+.ov-table .price { font-weight:800; color:var(--red); font-size:1.05rem; }
+
+/* Route Cards Grid */
+.cards-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:24px; margin-top:32px; }
+.card { background:var(--bg-card); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); cursor:pointer; transition:var(--transition); border:2px solid transparent; position:relative; }
+.card:hover { box-shadow:var(--shadow-lg); transform:translateY(-4px); border-color:var(--gold); }
+.card-img { width:100%; height:200px; object-fit:cover; }
+.card-body { padding:20px; }
+.card-route { font-size:0.8rem; color:var(--gold-dark); font-weight:700; text-transform:uppercase; letter-spacing:2px; margin-bottom:4px; }
+.card-title { font-size:1.2rem; font-weight:800; color:var(--red-dark); margin-bottom:6px; }
+.card-meta { font-size:0.88rem; color:var(--text-light); display:flex; gap:16px; flex-wrap:wrap; }
+.card-price { font-weight:800; color:var(--red); font-size:1.1rem; margin-top:10px; }
+.card-subsidy { font-size:0.92rem; color:#1B7A1B; font-weight:700; margin-top:4px; padding:4px 10px; background:linear-gradient(135deg, #E8F5E9, #C8E6C9); border-radius:6px; display:inline-block; }
+.card-subsidy .label { font-size:0.78rem; font-weight:500; color:#555; }
+.card-badge { position:absolute; top:12px; right:12px; background:var(--red); color:#fff; padding:4px 12px; border-radius:20px; font-size:0.75rem; font-weight:700; }
+
+/* Modal Overlay */
+.modal-overlay { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.6); z-index:200; justify-content:center; align-items:flex-start; padding:20px; overflow-y:auto; }
+.modal-overlay.open { display:flex; }
+.modal { background:#fff; border-radius:var(--radius); max-width:900px; width:100%; margin:20px 0; box-shadow:var(--shadow-lg); position:relative; overflow:hidden; }
+.modal-close { position:absolute; top:16px; right:16px; width:40px; height:40px; border-radius:50%; border:none; background:rgba(0,0,0,0.15); color:#fff; font-size:1.3rem; cursor:pointer; z-index:10; transition:var(--transition); display:flex; align-items:center; justify-content:center; }
+.modal-close:hover { background:rgba(0,0,0,0.35); }
+.modal-img { width:100%; height:280px; object-fit:cover; }
+.modal-body { padding:28px; }
+.modal-body h2 { color:var(--red-dark); font-size:1.6rem; margin-bottom:6px; }
+.modal-body .subtitle { color:var(--text-light); font-size:0.95rem; margin-bottom:20px; }
+.modal-section { margin-bottom:24px; }
+.modal-section h3 { font-size:1.15rem; color:var(--red); margin-bottom:10px; padding-bottom:6px; border-bottom:2px solid var(--gold-light); }
+.modal-section p, .modal-section li { font-size:0.95rem; color:var(--text-light); line-height:1.8; }
+.modal-section ul { padding-left:20px; }
+.modal-section li { margin-bottom:4px; }
+
+/* Highlights Grid */
+.highlights { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin-bottom:20px; }
+.highlight-item { background:var(--bg); border-radius:var(--radius-sm); padding:14px; text-align:center; }
+.highlight-item .emoji { font-size:1.5rem; display:block; margin-bottom:4px; }
+.highlight-item strong { display:block; font-size:0.9rem; color:var(--red-dark); margin-bottom:2px; }
+.highlight-item span { font-size:0.82rem; color:var(--text-light); }
+
+/* Itinerary Table */
+.it-table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+.it-table th { background:var(--red); color:#fff; padding:8px 10px; font-weight:700; font-size:0.82rem; }
+.it-table td { padding:8px 10px; border:1px solid #eee; vertical-align:top; }
+.it-table tr:nth-child(even) td { background:#FFFBF5; }
+.it-table .day { font-weight:700; color:var(--red-dark); white-space:nowrap; }
+
+/* Cost Table */
+.cost-table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+.cost-table th { background:#F5F0E8; padding:8px 12px; text-align:left; font-weight:700; color:var(--red-dark); width:120px; }
+.cost-table td { padding:8px 12px; border-bottom:1px solid #eee; }
+
+/* Pricing Section */
+.pricing-section { background:linear-gradient(180deg, #3D0A0A, var(--red-dark)); color:#fff; padding:48px 24px; }
+.pricing-inner { max-width:1200px; margin:0 auto; }
+.pricing-table { width:100%; border-collapse:collapse; font-size:0.9rem; background:rgba(255,255,255,0.06); border-radius:var(--radius); overflow:hidden; margin:24px 0; }
+.pricing-table th { background:rgba(255,255,255,0.12); color:var(--gold-light); padding:12px 14px; font-weight:700; }
+.pricing-table td { padding:10px 14px; border-bottom:1px solid rgba(255,255,255,0.08); text-align:center; }
+.pricing-table .price-col { font-weight:800; color:var(--gold-light); font-size:1.1rem; }
+.pricing-note { font-size:0.85rem; opacity:0.8; margin-top:12px; }
+.advantages { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-top:28px; }
+.adv-item { background:rgba(255,255,255,0.08); border-radius:var(--radius-sm); padding:18px; text-align:center; }
+.adv-item .num { font-size:2rem; font-weight:900; color:var(--gold-light); display:block; }
+.adv-item .label { font-size:0.88rem; opacity:0.9; margin-top:4px; }
+
+/* Price Adjustment */
+.adjust-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:24px; }
+.adjust-col { background:rgba(255,255,255,0.06); border-radius:var(--radius-sm); padding:20px; }
+.adjust-col h4 { color:var(--gold-light); margin-bottom:10px; font-size:1rem; }
+.adjust-col ul { list-style:none; padding:0; }
+.adjust-col li { font-size:0.88rem; padding:4px 0; opacity:0.9; }
+.adjust-col li::before { content:'• '; color:var(--gold-light); }
+
+/* Footer */
+footer { background:var(--bg-dark); color:rgba(255,255,255,0.6); text-align:center; padding:28px; font-size:0.85rem; }
+
+/* Responsive */
+@media (max-width:768px) {
+  .hero h1 { font-size:2rem; letter-spacing:4px; }
+  .hero .subtitle { font-size:0.9rem; letter-spacing:4px; }
+  .header-inner { justify-content:center; }
+  .adjust-grid { grid-template-columns:1fr; }
+  .cards-grid { grid-template-columns:1fr; }
+}
+
+/* Animations */
+@keyframes fadeInUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+.card { animation:fadeInUp 0.5s ease forwards; }
+.card:nth-child(1) { animation-delay:0.1s; }
+.card:nth-child(2) { animation-delay:0.2s; }
+.card:nth-child(3) { animation-delay:0.3s; }
+.card:nth-child(4) { animation-delay:0.4s; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">古韵<span>新创</span></div>
+    <div class="lang-switch" id="langSwitch">
+      <button class="lang-btn active" data-lang="zh-CN">简</button>
+      <button class="lang-btn" data-lang="zh-Hant">繁</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag" data-i18n="hero_tag">HONG KONG · BEIJING CULTURAL IMMERSION</div>
+    <h1 data-i18n="hero_title">古韵<span>新创</span></h1>
+    <p class="subtitle" data-i18n="hero_sub">传 统 文 化 · 前 沿 科 技</p>
+  </div>
+</section>
+
+<div class="section">
+  <div class="overview">
+    <h2 class="section-title" data-i18n="overview_title">产品概览</h2>
+    <p class="overview-text" data-i18n="overview_text">「古韵新创」是北京文化产业旗下的高品质研学产品系列，以"传统文化+前沿科技"为核心理念，针对不同客群设计了四条差异化路线。定价贴近香港与内地研学市场实际行情，确保高性价比与客户接受度。</p>
+    
+    <div class="subsidy-box">
+      <span class="icon">💡</span> <strong data-i18n="subsidy_label">香港学生资助政策：</strong>
+      <span data-i18n="subsidy_text">符合资格的香港在校学生可申领教育局「薪火相传计划」基础资助——小学生约1,184元/人（1,400港币），高中生约1,480元/人（1,750港币），清贫学生可申请更高档位资助。</span>
+    </div>
+
+    <div class="ov-table-wrapper">
+      <table class="ov-table">
+        <thead>
+          <tr><th data-i18n="col_route">产品系列</th><th data-i18n="col_target">目标客群</th><th data-i18n="col_duration">时长</th><th data-i18n="col_feature">核心卖点</th><th data-i18n="col_price">香港出发价</th><th data-i18n="col_subsidy_price">资助后自费</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="route-name" data-i18n="r1_name">小创客探秘手记</td>
+            <td data-i18n="r1_target">8-14岁小学生</td>
+            <td data-i18n="r1_duration">6天5晚</td>
+            <td data-i18n="r1_feature">科创启蒙+非遗手作+游戏化学习</td>
+            <td class="price" data-i18n="r1_price">4,980元/人</td>
+            <td class="price" style="color:#1B7A1B;" data-i18n="r1_subsidy_price">约3,796元</td>
+          </tr>
+          <tr>
+            <td class="route-name" data-i18n="r2_name">潮酷美学与职业规划</td>
+            <td data-i18n="r2_target">15-18岁高中生</td>
+            <td data-i18n="r2_duration">6天5晚</td>
+            <td data-i18n="r2_feature">职业规划+科技体验+清北交流</td>
+            <td class="price" data-i18n="r2_price">5,680元/人</td>
+            <td class="price" style="color:#1B7A1B;" data-i18n="r2_subsidy_price">约4,200元</td>
+          </tr>
+          <tr>
+            <td class="route-name" data-i18n="r3_name">AI创客与数字传播</td>
+            <td data-i18n="r3_target">14-18岁港籍/国际学生</td>
+            <td data-i18n="r3_duration">6天5晚</td>
+            <td data-i18n="r3_feature">AI创作+短视频+升学Portfolio</td>
+            <td class="price" data-i18n="r3_price">6,980元/人</td>
+            <td class="price" style="color:#1B7A1B;" data-i18n="r3_subsidy_price">约5,500元（港籍）</td>
+          </tr>
+          <tr>
+            <td class="route-name" data-i18n="r4_name">文化慢享与前沿科技</td>
+            <td data-i18n="r4_target">成人/老年群体</td>
+            <td data-i18n="r4_duration">6天5晚</td>
+            <td data-i18n="r4_feature">慢享节奏+科技体验+数字纪念册</td>
+            <td class="price" data-i18n="r4_price">6,980元/人</td>
+            <td class="price" style="color:#1B7A1B;" data-i18n="r4_subsidy_price">全额自费</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Route Cards -->
+  <h2 class="section-title" data-i18n="routes_title">四条路线</h2>
+  <div class="cards-grid" id="cardsGrid">
+    <!-- Cards injected by JS -->
+  </div>
+</div>
+
+<!-- Pricing Strategy -->
+<section class="pricing-section">
+  <div class="pricing-inner">
+    <h2 class="section-title" style="color:#fff;" data-i18n="pricing_title">定价策略与服务说明</h2>
+    
+    <div class="pricing-table-wrapper" style="overflow-x:auto;">
+      <table class="pricing-table">
+        <thead>
+          <tr><th data-i18n="col_product">产品</th><th data-i18n="col_hk_price">香港出发价（含往返机票）</th><th data-i18n="col_subsidy">教育局资助后自费</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-i18n="r1_name">小创客探秘手记团</td><td class="price-col" data-i18n="pp1_price">4,980元</td><td data-i18n="p1_subsidy">约3,796元</td></tr>
+          <tr><td data-i18n="r2_name">潮酷美学与职业规划团</td><td class="price-col" data-i18n="pp2_price">5,680元</td><td data-i18n="p2_subsidy">约4,200元</td></tr>
+          <tr><td data-i18n="r3_name">AI创客与数字传播团</td><td class="price-col" data-i18n="pp3_price">6,980元</td><td data-i18n="p3_subsidy">约5,500元（港籍）</td></tr>
+          <tr><td data-i18n="r4_name">文化慢享与前沿科技团</td><td class="price-col" data-i18n="pp4_price">6,980元</td><td data-i18n="p4_subsidy">无资助</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="pricing-note" data-i18n="pricing_note">📝 核算前提：淡季（非寒暑假/法定节假日），22人团（20名参与者+2名工作人员），香港-北京直飞往返经济舱团队票，提前1个月以上预订。汇率参考：1港币≈0.93人民币。</p>
+
+    <div class="adjust-grid">
+      <div class="adjust-col">
+        <h4 data-i18n="adjust_up">📈 价格上浮情况</h4>
+        <ul>
+          <li data-i18n="up1">寒暑假/法定节假日旺季：上浮15-20%</li>
+          <li data-i18n="up2">成团人数少于15人：上浮10-15%</li>
+          <li data-i18n="up3">升级酒店标准（三星→四星）：上浮200-400元/人</li>
+          <li data-i18n="up4">增加定制化内容/体验项目：按实际需求加收</li>
+        </ul>
+      </div>
+      <div class="adjust-col">
+        <h4 data-i18n="adjust_down">📉 价格优惠情况</h4>
+        <ul>
+          <li data-i18n="down1">早鸟价（提前30天报名）：立减200元/人</li>
+          <li data-i18n="down2">团购价（10人以上）：立减300元/人</li>
+          <li data-i18n="down3">老客复购/转介绍：立减300元/人</li>
+          <li data-i18n="down4">学校合作批量采购：可谈专属协议价</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="text-align:center; margin-top:32px; color:var(--gold-light);" data-i18n="advantage_title">🏆 市场竞争优势</h3>
+    <div class="advantages">
+      <div class="adv-item"><span class="num">30-50%</span><span class="label" data-i18n="adv1">比香港同类研学团价格更低</span></div>
+      <div class="adv-item"><span class="num" data-i18n="adv2_num">政府资助</span><span class="label" data-i18n="adv2">薪火相传计划降低自费金额</span></div>
+      <div class="adv-item"><span class="num" data-i18n="adv3_num">文化+科技</span><span class="label" data-i18n="adv3">古韵新创模式难以复制</span></div>
+      <div class="adv-item"><span class="num" data-i18n="adv4_num">团队采购</span><span class="label" data-i18n="adv4">高品质服务与灵活定制能力</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 古韵新创 · 北京系列研学产品</p>
+  <p style="margin-top:4px;" data-i18n="footer_tag">让传统文化遇见前沿科技，让每一次旅行都成为难忘的成长体验</p>
+</footer>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+// ==================== i18n DATA ====================
+const I18N = {
+  'zh-CN': {},
+  'zh-Hant': {},
+  'en': {}
+};
+
+// Simplified Chinese (default, keys are same as values for most)
+const ZH_CN = {
+  hero_tag: 'HONG KONG · BEIJING CULTURAL IMMERSION',
+  hero_title: '古韵<span>新创</span>',
+  hero_sub: '传 统 文 化 · 前 沿 科 技',
+  overview_title: '产品概览',
+  overview_text: '「古韵新创」是北京文化产业旗下的高品质研学产品系列，以"传统文化+前沿科技"为核心理念，针对不同客群设计了四条差异化路线。定价贴近香港与内地研学市场实际行情，确保高性价比与客户接受度。',
+  subsidy_label: '香港学生资助政策：',
+  subsidy_text: '符合资格的香港在校学生可申领教育局「薪火相传计划」基础资助——小学生约1,184元/人（1,400港币），高中生约1,480元/人（1,750港币），清贫学生可申请更高档位资助。',
+  col_route: '产品系列',
+  col_target: '目标客群',
+  col_duration: '时长',
+  col_feature: '核心卖点',
+  col_price: '香港出发价',
+  col_subsidy_price: '资助后自费',
+  r1_name: '小创客探秘手记',
+  r1_target: '8-14岁小学生',
+  r1_duration: '6天5晚',
+  r1_feature: '科创启蒙+非遗手作+游戏化学习',
+  r1_price: '4,980元/人',
+  r1_subsidy_price: '约3,796元',
+  r2_name: '潮酷美学与职业规划',
+  r2_target: '15-18岁高中生',
+  r2_duration: '6天5晚',
+  r2_feature: '职业规划+科技体验+清北交流',
+  r2_price: '5,680元/人',
+  r2_subsidy_price: '约4,200元',
+  r3_name: 'AI创客与数字传播',
+  r3_target: '14-18岁港籍/国际学生',
+  r3_duration: '6天5晚',
+  r3_feature: 'AI创作+短视频+升学Portfolio',
+  r3_price: '6,980元/人',
+  r3_subsidy_price: '约5,500元（港籍）',
+  r4_name: '文化慢享与前沿科技',
+  r4_target: '成人/老年群体',
+  r4_duration: '6天5晚',
+  r4_feature: '慢享节奏+科技体验+数字纪念册',
+  r4_price: '6,980元/人',
+  r4_subsidy_price: '全额自费',
+  routes_title: '四条路线',
+  card_click: '点击查看详情',
+  pricing_title: '定价策略与服务说明',
+  col_product: '产品',
+  col_hk_price: '香港出发价（含往返机票）',
+  col_subsidy: '教育局资助后自费',
+  p1_subsidy: '约3,796元',
+  p2_subsidy: '约4,200元',
+  p3_subsidy: '约5,500元（港籍）',
+  p4_subsidy: '无资助',
+  pp1_price: '4,980元',
+  pp2_price: '5,680元',
+  pp3_price: '6,980元',
+  pp4_price: '6,980元',
+  pricing_note: '📝 核算前提：淡季（非寒暑假/法定节假日），22人团（20名参与者+2名工作人员），香港-北京直飞往返经济舱团队票，提前1个月以上预订。汇率参考：1港币≈0.93人民币。',
+  adjust_up: '📈 价格上浮情况',
+  up1: '寒暑假/法定节假日旺季：上浮15-20%',
+  up2: '成团人数少于15人：上浮10-15%',
+  up3: '升级酒店标准（三星→四星）：上浮200-400元/人',
+  up4: '增加定制化内容/体验项目：按实际需求加收',
+  adjust_down: '📉 价格优惠情况',
+  down1: '早鸟价（提前30天报名）：立减200元/人',
+  down2: '团购价（10人以上）：立减300元/人',
+  down3: '老客复购/转介绍：立减300元/人',
+  down4: '学校合作批量采购：可谈专属协议价',
+  advantage_title: '🏆 市场竞争优势',
+  adv1: '比香港同类研学团价格更低',
+  adv2_num: '政府资助',
+  adv2: '薪火相传计划降低自费金额',
+  adv3_num: '文化+科技',
+  adv3: '古韵新创模式难以复制',
+  adv4_num: '团队采购',
+  adv4: '高品质服务与灵活定制能力',
+  footer_tag: '让传统文化遇见前沿科技，让每一次旅行都成为难忘的成长体验',
+  close: '✕',
+  // Modal content labels
+  label_positioning: '产品定位',
+  label_highlights: '核心亮点',
+  label_itinerary: '详细行程',
+  label_cost: '费用包含',
+  label_benchmark: '市场定价对标',
+  label_pricing_strategy: '定价策略',
+  label_day: '天数',
+  label_morning: '上午',
+  label_afternoon: '下午/晚间',
+  label_experience: '核心体验',
+  label_category: '费用类别',
+  label_includes: '包含内容',
+  label_competitor: '对标产品',
+  label_comp_price: '市场价格（含机票）',
+  label_comp_compare: '产品对比',
+  label_comp_advantage: '我方优势',
+};
+
+// English translations
+const I18N_EN = {
+  hero_tag: 'HONG KONG · BEIJING CULTURAL IMMERSION',
+  hero_title: 'Heritage<span>Reimagined</span>',
+  hero_sub: 'T R A D I T I O N · I N N O V A T I O N',
+  overview_title: 'Product Overview',
+  overview_text: '"Heritage Reimagined" is a premium study tour series by Beijing Cultural Industries, built around the core concept of "traditional culture + cutting-edge technology." Four differentiated routes are designed for different customer segments, with pricing aligned to actual market rates in Hong Kong and Mainland China to ensure high value and customer acceptance.',
+  subsidy_label: 'Hong Kong Student Subsidy Policy:',
+  subsidy_text: 'Eligible Hong Kong students can apply for the Education Bureau\'s "Passing on the Torch" basic subsidy — approximately HK$1,400/person (≈¥1,184) for primary students and HK$1,750/person (≈¥1,480) for secondary students. Underprivileged students may apply for higher-tier subsidies.',
+  col_route: 'Program',
+  col_target: 'Target',
+  col_duration: 'Duration',
+  col_feature: 'Key Feature',
+  col_price: 'HK Departure Price',
+  col_subsidy_price: 'After Subsidy',
+  r1_name: 'Young Maker Explorer',
+  r1_target: 'Age 8-14 Primary',
+  r1_duration: '6 Days 5 Nights',
+  r1_feature: 'STEM Discovery + Heritage Crafts + Gamified',
+  r1_price: '¥4,980/person',
+  r1_subsidy_price: '≈¥3,796',
+  r2_name: 'Trendy Aesthetics & Career Planning',
+  r2_target: 'Age 15-18 Secondary',
+  r2_duration: '6 Days 5 Nights',
+  r2_feature: 'Career Planning + Tech + Uni Visit',
+  r2_price: '¥5,680/person',
+  r2_subsidy_price: '≈¥4,200',
+  r3_name: 'AI Creator & Digital Media',
+  r3_target: 'Age 14-18 HK/Intl',
+  r3_duration: '6 Days 5 Nights',
+  r3_feature: 'AI Creation + Video + Portfolio',
+  r3_price: '¥6,980/person',
+  r3_subsidy_price: '≈¥5,500 (HK)',
+  r4_name: 'Cultural Leisure & Future Tech',
+  r4_target: 'Adult/Senior',
+  r4_duration: '6 Days 5 Nights',
+  r4_feature: 'Relaxed Pace + Tech Experience + Digital Album',
+  r4_price: '¥6,980/person',
+  r4_subsidy_price: 'Self-funded',
+  routes_title: 'Our Programs',
+  card_click: 'Click for details',
+  pricing_title: 'Pricing Strategy & Service Notes',
+  col_product: 'Program',
+  col_hk_price: 'HK Departure Price (incl. round-trip airfare)',
+  col_subsidy: 'Self-pay after Subsidy',
+  p1_subsidy: '≈3,796¥',
+  p2_subsidy: '≈4,200¥',
+  p3_subsidy: '≈5,500¥ (HK students)',
+  p4_subsidy: 'No subsidy',
+  pp1_price: '4,980¥',
+  pp2_price: '5,680¥',
+  pp3_price: '6,980¥',
+  pp4_price: '6,980¥',
+  pricing_note: '📝 Calculation basis: Off-peak season (non-holiday), 22-person group (20 participants + 2 staff), HK-Beijing direct round-trip economy group tickets, booked 1+ month in advance. Exchange rate: HK$1 ≈ ¥0.93.',
+  adjust_up: '📈 Price Increase Scenarios',
+  up1: 'Peak season (school holidays/public holidays): +15-20%',
+  up2: 'Group size below 15: +10-15%',
+  up3: 'Hotel upgrade (3-star → 4-star): +¥200-400/person',
+  up4: 'Customized content/experiences: surcharged as needed',
+  adjust_down: '📉 Discount Scenarios',
+  down1: 'Early bird (book 30 days ahead): -¥200/person',
+  down2: 'Group purchase (10+ people): -¥300/person',
+  down3: 'Returning customer / referral: -¥300/person',
+  down4: 'School bulk partnership: negotiable rates',
+  advantage_title: '🏆 Competitive Advantages',
+  adv1: '30-50% lower than comparable HK study tours',
+  adv2_num: 'Government',
+  adv2: 'Passing on the Torch subsidy reduces self-pay',
+  adv3_num: 'Culture+Tech',
+  adv3: 'Heritage Reimagined model is hard to replicate',
+  adv4_num: 'Group Procurement',
+  adv4: 'High-quality service with flexible customization',
+  footer_tag: 'Where cultural heritage meets cutting-edge technology — every journey becomes an unforgettable growth experience.',
+  close: '✕',
+  label_positioning: 'Product Positioning',
+  label_highlights: 'Core Highlights',
+  label_itinerary: 'Detailed Itinerary',
+  label_cost: 'Cost Inclusions',
+  label_benchmark: 'Market Pricing Benchmark',
+  label_pricing_strategy: 'Pricing Strategy',
+  label_day: 'Day',
+  label_morning: 'Morning',
+  label_afternoon: 'Afternoon/Evening',
+  label_experience: 'Core Experience',
+  label_category: 'Category',
+  label_includes: 'Inclusions',
+  label_competitor: 'Competitor',
+  label_comp_price: 'Market Price (incl. airfare)',
+  label_comp_compare: 'Comparison',
+  label_comp_advantage: 'Our Advantage',
+};
+
+// Traditional Chinese - use DOM walker for S2T conversion
+const S2T_MAP = {
+  '创': '創', '记': '記', '录': '錄', '体': '體', '验': '驗', '规': '規', '划': '劃',
+  '学': '學', '习': '習', '电': '電', '产': '產', '品': '品', '概': '概', '览': '覽',
+  '质': '質', '设': '設', '计': '計', '线': '線', '路': '路', '价': '價', '格': '格',
+  '贴': '貼', '近': '近', '内': '內', '地': '地', '场': '場', '际': '際', '行': '行',
+  '情': '情', '确': '確', '保': '保', '性': '性', '与': '與', '户': '戶', '接': '接',
+  '受': '受', '资': '資', '助': '助', '政': '政', '策': '策', '符': '符', '合': '合',
+  '格': '格', '在': '在', '校': '校', '可': '可', '申': '申', '领': '領', '教': '教',
+  '育': '育', '局': '局', '薪': '薪', '火': '火', '传': '傳', '计': '計', '划': '劃',
+  '础': '礎', '约': '約', '元': '元', '港': '港', '币': '幣', '清': '清', '贫': '貧',
+  '请': '請', '更': '更', '档': '檔', '位': '位', '系': '系', '列': '列', '目': '目',
+  '标': '標', '客': '客', '群': '群', '时': '時', '长': '長', '核': '核', '心': '心',
+  '卖': '賣', '点': '點', '出': '出', '发': '發', '探': '探', '秘': '秘', '手': '手',
+  '科': '科', '启': '啟', '蒙': '蒙', '非': '非', '遗': '遺', '游': '遊', '戏': '戲',
+  '化': '化', '潮': '潮', '酷': '酷', '美': '美', '职': '職', '业': '業', '交': '交',
+  '流': '流', '数': '數', '字': '字', '播': '播', '视': '視', '频': '頻', '升': '昇',
+  '享': '享', '节': '節', '奏': '奏', '纪': '紀', '念': '念', '册': '冊', '成': '成',
+  '老': '老', '年': '年', '四': '四', '条': '條', '击': '擊', '查': '查', '详': '詳',
+  '情': '情', '定': '定', '说': '說', '明': '明', '总': '總', '览': '覽', '调': '調',
+  '整': '整', '机': '機', '制': '製', '上': '上', '浮': '浮', '况': '況', '寒': '寒',
+  '暑': '暑', '假': '假', '节': '節', '旺': '旺', '季': '季', '数': '數', '少': '少',
+  '于': '於', '升': '昇', '级': '級', '酒': '酒', '店': '店', '星': '星', '增': '增',
+  '加': '加', '容': '容', '项': '項', '按': '按', '实': '實', '需': '需', '求': '求',
+  '收': '收', '优': '優', '惠': '惠', '鸟': '鳥', '报': '報', '名': '名', '立': '立',
+  '减': '減', '购': '購', '复': '復', '转': '轉', '介': '介', '绍': '紹', '谈': '談',
+  '专': '專', '属': '屬', '协': '協', '议': '議', '竞': '競', '争': '爭', '势': '勢',
+  '让': '讓', '闻': '聞', '遇': '遇', '见': '見', '难': '難', '忘': '忘', '团': '團',
+  '验': '驗', '构': '構', '词': '詞', '版': '版', '权': '權', '所': '所', '有': '有',
+  '远': '遠', '返': '返', '往': '往', '经': '經', '济': '濟', '舱': '艙', '预': '預',
+  '参': '參', '考': '參', '汇': '匯', '率': '率', '对': '對', '优': '優', '势': '勢',
+  '万': '萬', '忆': '憶', '风': '風', '险': '險', '强': '強', '单': '單', '独': '獨',
+  '净': '淨', '干': '乾', '赶': '趕', '网': '網', '红': '紅', '动': '動', '画': '畫',
+  '结': '結', '构': '構', '极': '極', '馆': '館', '观': '觀', '众': '眾', '轻': '輕',
+  '松': '鬆', '认': '認', '证': '證', '书': '書', '义': '義', '务': '務', '毕': '畢',
+  '业': '業', '证': '證', '闭': '閉', '队': '隊', '务': '務', '险': '險', '饮': '飲',
+  '用': '用', '水': '水', '讲': '講', '解': '解', '师': '師', '门': '門', '票': '票',
+  '景': '景', '区': '區', '园': '園', '林': '林', '湖': '湖', '边': '邊', '休': '休',
+  '闲': '閒', '艺': '藝', '术': '術', '剧': '劇', '戏': '戲', '曲': '曲', '飞': '飛',
+  '模': '模', '拟': '擬', '驾': '駕', '驶': '駛', '试': '試', '乘': '乘', '编': '編',
+  '辑': '輯', '导': '導', '演': '演', '专': '專', '长': '長', '奖': '獎', '颁': '頒',
+  '岗': '崗', '标': '標', '签': '籤', '筑': '築', '寻': '尋', '宝': '寶', '脑': '腦',
+  '识': '識', '别': '別', '器': '器', '科': '科', '组': '組', '装': '裝', '简': '簡',
+  '易': '易', '火': '火', '箭': '箭', '射': '射', '测': '測', '试': '試', '原': '原',
+  '理': '理', '脸': '臉', '谱': '譜', '绘': '繪', '制': '製', '钢': '鋼', '炉': '爐',
+  '码': '碼', '头': '頭', '积': '積', '木': '木', '搭': '搭', '建': '建', '城': '城',
+  '市': '市', '规': '規', '沙': '沙', '盘': '盤', '微': '微', '缩': '縮', '展': '展',
+  '示': '示', '终': '終', '极': '極', '测': '測', '马': '馬', '苏': '蘇', '绣': '繡',
+  '瓷': '瓷', '丝': '絲', '绸': '綢', '剪': '剪', '纸': '紙', '玉': '玉', '雕': '雕',
+  '景': '景', '泰': '泰', '蓝': '藍', '观': '觀', '赏': '賞', '京': '京', '折': '摺',
+  '戏': '戲', '换': '換', '装': '裝', '咖': '啡', '馆': '館', '憩': '憩', '廊': '廊',
+  '彩': '彩', '湖': '湖', '光': '光', '山': '山', '色': '色', '电': '電', '瓶': '瓶',
+  '串': '串', '联': '聯', '绝': '絕', '连': '連', '续': '續', '环': '環', '徒': '徒',
+  '步': '步', '奥': '奧', '运': '運', '宏': '宏', '图': '圖', '炉': '爐', '碰': '碰',
+  '撞': '撞', '弹': '彈', '摄': '攝', '镜': '鏡', '监': '監', '控': '控', '预': '預',
+  '赠': '贈', '送': '送', '午': '午', '宴': '宴', '温': '溫', '馨': '馨', '辆': '輛',
+  '暴': '暴', '晒': '曬', '强': '強', '制': '製', '预': '預', '留': '留', '茶': '茶',
+  '座': '座', '静': '靜', '坐': '坐', '喝': '喝', '照': '照', '看': '看', '繁': '繁',
+  '琐': '瑣', '侧': '側', '语': '語', '音': '音', '扫': '掃', '码': '碼', '姿': '姿',
+  '键': '鍵', '层': '層', '楼': '樓', '休': '休', '伴': '伴', '赶': '趕', '联': '聯',
+  '净': '淨', '忆': '憶', '万': '萬', '势': '勢', '览': '覽', '划': '劃', '划': '劃',
+  '历': '歷', '汇': '匯', '购': '購', '买': '買', '卖': '賣', '买': '買', '卖': '賣',
+  '进': '進', '销': '銷', '售': '售', '库': '庫', '存': '存', '盘': '盤', '点': '點',
+};
+
+// Deep merge EN into I18N
+Object.assign(I18N['zh-CN'], ZH_CN);
+Object.assign(I18N['en'], I18N_EN);
+
+// Generate zh-Hant by converting zh-CN
+function s2t(text) {
+  let result = '';
+  for (const ch of text) {
+    result += S2T_MAP[ch] || ch;
+  }
+  return result;
+}
+const zhHant = {};
+for (const [key, val] of Object.entries(ZH_CN)) {
+  if (key === 'hero_title') {
+    zhHant[key] = '古韻<span>新創</span>';
+  } else {
+    zhHant[key] = s2t(val);
+  }
+}
+Object.assign(I18N['zh-Hant'], zhHant);
+
+// ==================== ROUTE DATA ====================
+const routes = [
+  {
+    id: 'r1',
+    image: 'images/1_maker_forbidden_city.jpg',
+    emoji: '🎒',
+    key: 'r1',
+    positioning: {
+      'zh-CN': '面向8-14岁小学生的科创启蒙研学产品，以"探秘手记"为游戏化载体，将故宫、科技馆、航天博物馆等文化与科技场景串联成闯关任务，让孩子在玩乐中学习，在动手中成长。成团规模：20-30人/团，师生配比1:10，资助后自费约3,796元。',
+      'zh-Hant': '面向8-14歲小學生的科創啟蒙研學產品，以"探秘手記"為遊戲化載體，將故宮、科技館、航天博物館等文化與科技場景串聯成闖關任務，讓孩子在玩樂中學習，在動手中成長。成團規模：20-30人/團，師生配比1:10，資助後自費約3,796元。',
+      'en': 'A STEM discovery study tour for ages 8-14, using an "Explorer\'s Journal" as a gamified vehicle that links the Forbidden City, Science Museum, and Space Museum into puzzle-solving missions. Children learn through play and grow through hands-on activities. Group size: 20-30, staff ratio 1:10, self-pay after subsidy: ~¥3,796.'
+    },
+    highlights: {
+      'zh-CN': [
+        {emoji:'🎮', title:'游戏化学习', desc:'探秘手记+集章闯关，激发孩子探索欲'},
+        {emoji:'🤖', title:'AI初体验', desc:'百度AI展厅+机器人对话，感受科技魅力'},
+        {emoji:'🔧', title:'动手实践', desc:'水火箭/机械臂/积木搭建，手脑并用'},
+        {emoji:'🎭', title:'非遗传承', desc:'京剧脸谱手绘+工艺美术馆，文化启蒙'}
+      ],
+      'zh-Hant': [
+        {emoji:'🎮', title:'遊戲化學習', desc:'探秘手記+集章闖關，激發孩子探索欲'},
+        {emoji:'🤖', title:'AI初體驗', desc:'百度AI展廳+機器人對話，感受科技魅力'},
+        {emoji:'🔧', title:'動手實踐', desc:'水火箭/機械臂/積木搭建，手腦並用'},
+        {emoji:'🎭', title:'非遺傳承', desc:'京劇臉譜手繪+工藝美術館，文化啟蒙'}
+      ],
+      'en': [
+        {emoji:'🎮', title:'Gamified Learning', desc:'Explorer journal + stamp-collecting quests spark curiosity'},
+        {emoji:'🤖', title:'First AI Experience', desc:'Baidu AI展厅 + robot interaction, feel the magic of tech'},
+        {emoji:'🔧', title:'Hands-on Practice', desc:'Water rockets / robotic arms / brick building, mind and hands together'},
+        {emoji:'🎭', title:'Heritage Inheritance', desc:'Peking Opera face painting + craft museum, cultural awakening'}
+      ]
+    },
+    itinerary: {
+      'zh-CN': [
+        {day:'Day1', morning:'开营日', afternoon:'香港出发 → 抵京入住 破冰组队', exp:'发布"小创客探秘手记"任务，领取专属装备包'},
+        {day:'Day2', morning:'故宫博物院（宫廷建筑寻宝）', afternoon:'百度AI展厅（机器人/人脸识别）', exp:'与AI机器人对话互动，动手画出心中的AI机器人，完成手记第一章打卡'},
+        {day:'Day3', morning:'中国工艺美术馆（非遗宝藏探秘）', afternoon:'中国科技馆（主展厅+水火箭课程）', exp:'组装简易水火箭，进行发射测试，学习科学原理'},
+        {day:'Day4', morning:'百年古戏楼（京剧体验+脸谱手绘）', afternoon:'首钢园（科幻高炉与工业乐园）', exp:'观看京剧折子戏，亲自绘制京剧脸谱，打卡工业风网红地标'},
+        {day:'Day5', morning:'中国航天博物馆（观摩真火箭）', afternoon:'北京城市规划馆（智慧城市沙盘+积木课）', exp:'了解航天知识与航天服，用微缩积木搭"我心中的未来智慧城市"，小组作品展示'},
+        {day:'Day6', morning:'结营日', afternoon:'"小创客探秘手记"成果展，颁发结业证书 → 返程返港', exp:'展示6天学习成果，凭借满章《手记》兑换文化文创礼品，颁发小创客结业证书'}
+      ],
+      'zh-Hant': [
+        {day:'Day1', morning:'開營日', afternoon:'香港出發 → 抵京入住 破冰組隊', exp:'發佈"小創客探秘手記"任務，領取專屬裝備包'},
+        {day:'Day2', morning:'故宮博物院（宮廷建築尋寶）', afternoon:'百度AI展廳（機器人/人臉識別）', exp:'與AI機器人對話互動，動手畫出心中的AI機器人，完成手記第一章打卡'},
+        {day:'Day3', morning:'中國工藝美術館（非遺寶藏探秘）', afternoon:'中國科技館（主展廳+水火箭課程）', exp:'組裝簡易水火箭，進行發射測試，學習科學原理'},
+        {day:'Day4', morning:'百年古戲樓（京劇體驗+臉譜手繪）', afternoon:'首鋼園（科幻高爐與工業樂園）', exp:'觀看京劇折子戲，親自繪製京劇臉譜，打卡工業風網紅地標'},
+        {day:'Day5', morning:'中國航天博物館（觀摩真火箭）', afternoon:'北京城市規劃館（智慧城市沙盤+積木課）', exp:'了解航天知識與航天服，用微縮積木搭"我心中的未來智慧城市"，小組作品展示'},
+        {day:'Day6', morning:'結營日', afternoon:'"小創客探秘手記"成果展，頒發結業證書 → 返程返港', exp:'展示6天學習成果，憑藉滿章《手記》兌換文化文創禮品，頒發小創客結業證書'}
+      ],
+      'en': [
+        {day:'Day1', morning:'Opening Day', afternoon:'HK departure → Beijing arrival, check-in & icebreaker', exp:'Receive "Young Maker Explorer Journal" mission and exclusive gear pack'},
+        {day:'Day2', morning:'Forbidden City Museum (palace architecture treasure hunt)', afternoon:'Baidu AI Exhibition Hall (robots / facial recognition)', exp:'Interact with AI robots, draw your dream AI robot, complete Journal Chapter 1'},
+        {day:'Day3', morning:'China Craft Art Museum (intangible heritage treasure hunt)', afternoon:'China Science Museum (main hall + water rocket workshop)', exp:'Assemble a simple water rocket, conduct launch test, learn scientific principles'},
+        {day:'Day4', morning:'Century-old Opera House (Peking Opera experience + face painting)', afternoon:'Shougang Park (sci-fi blast furnace & industrial playground)', exp:'Watch Peking Opera excerpts, hand-paint opera masks, check in at industrial-chic landmarks'},
+        {day:'Day5', morning:'China Space Museum (view real rockets)', afternoon:'Beijing Urban Planning Center (smart city sand table + brick workshop)', exp:'Learn about space science & spacesuits, build "My Future Smart City" with mini bricks, group showcase'},
+        {day:'Day6', morning:'Closing Day', afternoon:'Young Maker Explorer Journal exhibition, certificate ceremony → return to HK', exp:'Showcase 6-day learning achievements, redeem fully-stamped Journal for cultural gifts, receive Young Maker certificate'}
+      ]
+    },
+    costs: {
+      'zh-CN': [
+        {cat:'往返交通', inc:'香港-北京直飞往返经济舱团队票'},
+        {cat:'住宿', inc:'5晚市区三星级酒店标间（2人/间）'},
+        {cat:'餐饮', inc:'5早9正，含1次北京特色餐'},
+        {cat:'市内交通', inc:'30座正规旅游大巴，全程景点接送'},
+        {cat:'门票+体验', inc:'故宫学生票+百度AI互动+科技馆+水火箭课程+京剧体验+脸谱手绘+航天博物馆+城市规划馆积木课+首钢园观景台'},
+        {cat:'师资', inc:'全程研学导师+各场馆专业讲解'},
+        {cat:'物料', inc:'探秘手记+结业证书+文创礼品+旅游意外险+全程饮用水'}
+      ],
+      'zh-Hant': [
+        {cat:'往返交通', inc:'香港-北京直飛往返經濟艙團隊票'},
+        {cat:'住宿', inc:'5晚市區三星級酒店標間（2人/間）'},
+        {cat:'餐飲', inc:'5早9正，含1次北京特色餐'},
+        {cat:'市內交通', inc:'30座正規旅遊大巴，全程景點接送'},
+        {cat:'門票+體驗', inc:'故宮學生票+百度AI互動+科技館+水火箭課程+京劇體驗+臉譜手繪+航天博物館+城市規劃館積木課+首鋼園觀景台'},
+        {cat:'師資', inc:'全程研學導師+各場館專業講解'},
+        {cat:'物料', inc:'探秘手記+結業證書+文創禮品+旅遊意外險+全程飲用水'}
+      ],
+      'en': [
+        {cat:'Round-trip Transport', inc:'HK-Beijing direct round-trip economy group tickets'},
+        {cat:'Accommodation', inc:'5 nights city-center 3-star hotel (twin share)'},
+        {cat:'Meals', inc:'5 breakfasts + 9 meals, incl. 1 Beijing specialty meal'},
+        {cat:'Local Transport', inc:'30-seat coach, full itinerary transfers'},
+        {cat:'Tickets & Experiences', inc:'Forbidden City student ticket + Baidu AI interaction + Science Museum + water rocket workshop + Peking Opera experience + face painting + Space Museum + Urban Planning Center brick workshop + Shougang Park observation deck'},
+        {cat:'Staff', inc:'Full-time study tour tutor + venue specialist guides'},
+        {cat:'Materials', inc:'Explorer Journal + completion certificate + cultural gifts + travel insurance + drinking water'}
+      ]
+    },
+    benchmark: {
+      'zh-CN': [
+        {comp:'香港小学北京研学团', price:'6,000-8,000港币（约5,600-7,400人民币）', cmp:'6天5晚，传统景点观光', adv:'价格低15-35%，增加AI体验和手作项目'},
+        {comp:'内地普通研学团', price:'3,000-4,000元（不含机票）', cmp:'6天5晚，传统景点', adv:'价格略高，但科技体验和内容丰富度远超'},
+        {comp:'新东方北京研学营', price:'8,980元（不含机票）', cmp:'6天5晚，清北+科技馆', adv:'价格低50%以上，性价比极高'}
+      ],
+      'zh-Hant': [
+        {comp:'香港小學北京研學團', price:'6,000-8,000港幣（約5,600-7,400人民幣）', cmp:'6天5晚，傳統景點觀光', adv:'價格低15-35%，增加AI體驗和手作項目'},
+        {comp:'內地普通研學團', price:'3,000-4,000元（不含機票）', cmp:'6天5晚，傳統景點', adv:'價格略高，但科技體驗和內容豐富度遠超'},
+        {comp:'新東方北京研學營', price:'8,980元（不含機票）', cmp:'6天5晚，清北+科技館', adv:'價格低50%以上，性價比極高'}
+      ],
+      'en': [
+        {comp:'HK Primary Beijing Study Tour', price:'HK$6,000-8,000 (≈¥5,600-7,400)', cmp:'6D5N, traditional sightseeing', adv:'15-35% cheaper + AI experiences & craft activities'},
+        {comp:'Mainland General Study Tour', price:'¥3,000-4,000 (excl. airfare)', cmp:'6D5N, traditional sights', adv:'Slightly higher price but far richer tech & content'},
+        {comp:'New Oriental Beijing Camp', price:'¥8,980 (excl. airfare)', cmp:'6D5N, Tsinghua/PKU + science', adv:'50%+ cheaper, exceptional value'}
+      ]
+    },
+    pricingStrategy: {
+      'zh-CN': '4,980元（含往返机票）定位高性价比市场，低于香港同类研学团30%以上。加上教育局资助后，家长实际自费仅约3,800元，对学校和家长都有很强吸引力。主打"政府资助+高性价比+科技体验"三重优势。',
+      'zh-Hant': '4,980元（含往返機票）定位高性價比市場，低於香港同類研學團30%以上。加上教育局資助後，家長實際自費僅約3,800元，對學校和家長都有很強吸引力。主打"政府資助+高性價比+科技體驗"三重優勢。',
+      'en': '¥4,980 (incl. round-trip airfare) targets the high-value market, 30%+ cheaper than comparable HK study tours. With the Education Bureau subsidy, parents pay only ~¥3,800 out of pocket — highly attractive to both schools and families. Triple advantage: government subsidy + high value + tech experiences.'
+    }
+  },
+  {
+    id: 'r2',
+    image: 'images/2_trendy_great_wall.jpg',
+    emoji: '🎓',
+    key: 'r2',
+    positioning: {
+      'zh-CN': '面向15-18岁高中生的职业规划研学产品，独创"上午文化美学+下午硬核科技"的"古韵新创"模式，将东方美学熏陶与前沿科技体验相结合，同时融入高考选科指导与职业规划，帮助学生找到兴趣方向，明确未来发展路径。成团规模：20-30人/团，师生配比1:10，资助后自费约4,200元。',
+      'zh-Hant': '面向15-18歲高中生的職業規劃研學產品，獨創"上午文化美學+下午硬核科技"的"古韻新創"模式，將東方美學薰陶與前沿科技體驗相結合，同時融入高考選科指導與職業規劃，幫助學生找到興趣方向，明確未來發展路徑。成團規模：20-30人/團，師生配比1:10，資助後自費約4,200元。',
+      'en': 'A career-planning study tour for ages 15-18, featuring an innovative "morning cultural aesthetics + afternoon hardcore tech" model. Combines Eastern aesthetic cultivation with cutting-edge tech experiences, integrated with Gaokao subject selection guidance and career planning. Group size: 20-30, staff ratio 1:10, self-pay after subsidy: ~¥4,200.'
+    },
+    highlights: {
+      'zh-CN': [
+        {emoji:'🏛', title:'东方美学', desc:'故宫+京剧+园林，审美培养与文化浸润'},
+        {emoji:'🚗', title:'硬核科技', desc:'百度Apollo自动驾驶+AI创作，前沿体验'},
+        {emoji:'🎓', title:'职业规划', desc:'清北学长学姐分享+专业解读，职业规划'},
+        {emoji:'🎬', title:'视频创作', desc:'1分钟视频挑战，记录成长，展示自我'}
+      ],
+      'zh-Hant': [
+        {emoji:'🏛', title:'東方美學', desc:'故宮+京劇+園林，審美培養與文化浸潤'},
+        {emoji:'🚗', title:'硬核科技', desc:'百度Apollo自動駕駛+AI創作，前沿體驗'},
+        {emoji:'🎓', title:'職業規劃', desc:'清北學長學姐分享+專業解讀，職業規劃'},
+        {emoji:'🎬', title:'視頻創作', desc:'1分鐘視頻挑戰，記錄成長，展示自我'}
+      ],
+      'en': [
+        {emoji:'🏛', title:'Eastern Aesthetics', desc:'Forbidden City + Peking Opera + gardens, aesthetic cultivation'},
+        {emoji:'🚗', title:'Hardcore Tech', desc:'Baidu Apollo autonomous driving + AI creation, frontier experience'},
+        {emoji:'🎓', title:'Career Planning', desc:'Tsinghua/PKU alumni sharing + major guidance, career planning'},
+        {emoji:'🎬', title:'Video Creation', desc:'1-minute video challenge to document growth and showcase self'}
+      ]
+    },
+    itinerary: {
+      'zh-CN': [
+        {day:'Day1', morning:'开营日', afternoon:'香港出发 → 抵京入住 破冰组队', exp:'发布"古韵新创·1分钟视频"记录挑战'},
+        {day:'Day2', morning:'故宫博物院（东方美学与建筑）', afternoon:'百度Apollo（自动驾驶实验室+AI创作课）', exp:'试乘无人驾驶汽车，现场体验AI一键创作，学习建筑美学知识'},
+        {day:'Day3', morning:'梅兰芳纪念馆+古戏楼（京剧换装体验）', afternoon:'首钢园（工业遗存与潮酷街区）', exp:'换装感受戏曲美学，打卡奥运与重工业蜕变现场，拍摄创意视频素材'},
+        {day:'Day4', morning:'清华/北大校园参访', afternoon:'专业解读与大学生活分享', exp:'了解清北优势专业，选科建议与升学政策解读，学长学姐1v1交流'},
+        {day:'Day5', morning:'中国航天博物馆（模拟飞行体验）', afternoon:'结业展示准备', exp:'航天模拟飞行体验，完成1分钟视频作品剪辑，小组作品展示与互评'},
+        {day:'Day6', morning:'结营日', afternoon:'结业典礼 返程返港', exp:'轻松展示这几天拍的酷炫片段，颁发结业证书与优秀作品奖，建立校友社群'}
+      ],
+      'zh-Hant': [
+        {day:'Day1', morning:'開營日', afternoon:'香港出發 → 抵京入住 破冰組隊', exp:'發佈"古韻新創·1分鐘視頻"記錄挑戰'},
+        {day:'Day2', morning:'故宮博物院（東方美學與建築）', afternoon:'百度Apollo（自動駕駛實驗室+AI創作課）', exp:'試乘無人駕駛汽車，現場體驗AI一鍵創作，學習建築美學知識'},
+        {day:'Day3', morning:'梅蘭芳紀念館+古戲樓（京劇換裝體驗）', afternoon:'首鋼園（工業遺存與潮酷街區）', exp:'換裝感受戲曲美學，打卡奧運與重工業蛻變現場，拍攝創意視頻素材'},
+        {day:'Day4', morning:'清華/北大校園參訪', afternoon:'專業解讀與大學生活分享', exp:'了解清北優勢專業，選科建議與升學政策解讀，學長學姐1v1交流'},
+        {day:'Day5', morning:'中國航天博物館（模擬飛行體驗）', afternoon:'結業展示準備', exp:'航天模擬飛行體驗，完成1分鐘視頻作品剪輯，小組作品展示與互評'},
+        {day:'Day6', morning:'結營日', afternoon:'結業典禮 返程返港', exp:'輕鬆展示這幾天拍的酷炫片段，頒發結業證書與優秀作品獎，建立校友社群'}
+      ],
+      'en': [
+        {day:'Day1', morning:'Opening Day', afternoon:'HK departure → Beijing arrival, check-in & icebreaker', exp:'Launch "Heritage Reimagined · 1-Minute Video" recording challenge'},
+        {day:'Day2', morning:'Forbidden City Museum (Eastern aesthetics & architecture)', afternoon:'Baidu Apollo (autonomous driving lab + AI creation workshop)', exp:'Test-ride a driverless car, experience AI one-click creation, learn architectural aesthetics'},
+        {day:'Day3', morning:'Mei Lanfang Memorial + Opera House (Peking Opera costume experience)', afternoon:'Shougang Park (industrial heritage & trendy district)', exp:'Costume dress-up for opera aesthetics, check in at Olympic & industrial transformation sites, shoot creative video footage'},
+        {day:'Day4', morning:'Tsinghua / Peking University campus visit', afternoon:'Major guidance & campus life sharing', exp:'Learn about top programs, subject selection advice & admissions policy, 1-on-1 with university seniors'},
+        {day:'Day5', morning:'China Space Museum (simulated flight experience)', afternoon:'Closing showcase preparation', exp:'Space flight simulation, complete 1-minute video editing, group showcase & peer review'},
+        {day:'Day6', morning:'Closing Day', afternoon:'Graduation ceremony → return to HK', exp:'Showcase cool clips from the week, receive certificates & awards, join alumni network'}
+      ]
+    },
+    costs: {
+      'zh-CN': [
+        {cat:'往返交通', inc:'香港-北京直飞往返经济舱团队票'},
+        {cat:'住宿', inc:'5晚市区三星级酒店标间（2人/间）'},
+        {cat:'餐饮', inc:'5早8正，含特色餐+高校食堂体验'},
+        {cat:'市内交通', inc:'30座正规旅游大巴，全程景点接送'},
+        {cat:'门票+体验', inc:'故宫学生票+百度Apollo无人车试乘+AI创作课+戏曲换装体验+航天博物馆+模拟飞行+清北学子交流+短视频创作指导'},
+        {cat:'师资', inc:'科技/文化主题专业导师+场馆讲解'},
+        {cat:'物料', inc:'研学手册+研学证书+作品集+意外险+饮用水'}
+      ],
+      'zh-Hant': [
+        {cat:'往返交通', inc:'香港-北京直飛往返經濟艙團隊票'},
+        {cat:'住宿', inc:'5晚市區三星級酒店標間（2人/間）'},
+        {cat:'餐飲', inc:'5早8正，含特色餐+高校食堂體驗'},
+        {cat:'市內交通', inc:'30座正規旅遊大巴，全程景點接送'},
+        {cat:'門票+體驗', inc:'故宮學生票+百度Apollo無人車試乘+AI創作課+戲曲換裝體驗+航天博物館+模擬飛行+清北學子交流+短視頻創作指導'},
+        {cat:'師資', inc:'科技/文化主題專業導師+場館講解'},
+        {cat:'物料', inc:'研學手冊+研學證書+作品集+意外險+飲用水'}
+      ],
+      'en': [
+        {cat:'Round-trip Transport', inc:'HK-Beijing direct round-trip economy group tickets'},
+        {cat:'Accommodation', inc:'5 nights city-center 3-star hotel (twin share)'},
+        {cat:'Meals', inc:'5 breakfasts + 8 meals, incl. specialty meals + university canteen experience'},
+        {cat:'Local Transport', inc:'30-seat coach, full itinerary transfers'},
+        {cat:'Tickets & Experiences', inc:'Forbidden City student ticket + Baidu Apollo driverless car ride + AI creation workshop + opera costume experience + Space Museum + simulated flight + Tsinghua/PKU student exchange + video creation guidance'},
+        {cat:'Staff', inc:'Tech/culture specialist tutors + venue guides'},
+        {cat:'Materials', inc:'Study handbook + certificate + portfolio + insurance + drinking water'}
+      ]
+    },
+    benchmark: {
+      'zh-CN': [
+        {comp:'香港中学北京研学团', price:'7,000-10,000港币（约6,500-9,300人民币）', cmp:'6天5晚，传统景点+高校参访', adv:'价格低15-40%，增加自动驾驶和AI创作体验'},
+        {comp:'内地清北研学团', price:'3,980-6,980元（不含机票）', cmp:'6天5晚，清北+传统景点', adv:'价格相当，但科技体验和职业规划内容更丰富'},
+        {comp:'百度Apollo单日体验', price:'598元/人/天', cmp:'单日，仅自动驾驶体验', adv:'6天行程包含多次科技体验，性价比极高'}
+      ],
+      'zh-Hant': [
+        {comp:'香港中學北京研學團', price:'7,000-10,000港幣（約6,500-9,300人民幣）', cmp:'6天5晚，傳統景點+高校參訪', adv:'價格低15-40%，增加自動駕駛和AI創作體驗'},
+        {comp:'內地清北研學團', price:'3,980-6,980元（不含機票）', cmp:'6天5晚，清北+傳統景點', adv:'價格相當，但科技體驗和職業規劃內容更豐富'},
+        {comp:'百度Apollo單日體驗', price:'598元/人/天', cmp:'單日，僅自動駕駛體驗', adv:'6天行程包含多次科技體驗，性價比極高'}
+      ],
+      'en': [
+        {comp:'HK Secondary Beijing Tour', price:'HK$7,000-10,000 (≈¥6,500-9,300)', cmp:'6D5N, traditional sights + university visit', adv:'15-40% cheaper + autonomous driving & AI creation'},
+        {comp:'Mainland Tsinghua/PKU Tour', price:'¥3,980-6,980 (excl. airfare)', cmp:'6D5N, Tsinghua/PKU + traditional sights', adv:'Comparable price but richer tech & career content'},
+        {comp:'Baidu Apollo Day Experience', price:'¥598/person/day', cmp:'Single day, autonomous driving only', adv:'6-day itinerary includes multiple tech experiences, exceptional value'}
+      ]
+    },
+    pricingStrategy: {
+      'zh-CN': '5,680元（含往返机票）精准卡位中高端市场，低于香港同类研学团30%以上。加上教育局资助后，家长实际自费约4,200元。主打"比传统研学多一点科技，比高端科技营多一点人文"的差异化定位，性价比突出。',
+      'zh-Hant': '5,680元（含往返機票）精準卡位中高端市場，低於香港同類研學團30%以上。加上教育局資助後，家長實際自費約4,200元。主打"比傳統研學多一點科技，比高端科技營多一點人文"的差異化定位，性價比突出。',
+      'en': '¥5,680 (incl. round-trip airfare) precisely targets the mid-to-high-end market, 30%+ cheaper than comparable HK study tours. After subsidy, parents pay only ~¥4,200. Unique positioning: "a bit more tech than traditional tours, a bit more humanities than high-end tech camps" — exceptional value.'
+    }
+  },
+  {
+    id: 'r3',
+    image: 'images/3_ai_temple_heaven.jpg',
+    emoji: '🤖',
+    key: 'r3',
+    positioning: {
+      'zh-CN': '面向14-18岁港籍与国际学生的高端研学产品，以"文化IP采样+AI工具实操+短视频创作"为核心，让学生在深度体验北京文化的同时，掌握AI创作与数字传播技能，最终产出可用于海外升学申请的专业Portfolio。成团规模：20-24人/团，师生配比1:12，资助后自费约5,500元（港籍学生）。',
+      'zh-Hant': '面向14-18歲港籍與國際學生的高端研學產品，以"文化IP採樣+AI工具實操+短視頻創作"為核心，讓學生在深度體驗北京文化的同時，掌握AI創作與數字傳播技能，最終產出可用於海外升學申請的專業Portfolio。成團規模：20-24人/團，師生配比1:12，資助後自費約5,500元（港籍學生）。',
+      'en': 'A premium study tour for ages 14-18 HK and international students, centered on "cultural IP sampling + AI tool hands-on + short video creation." Students deeply experience Beijing culture while mastering AI creation and digital media skills, producing a professional portfolio for overseas university applications. Group size: 20-24, staff ratio 1:12, self-pay after subsidy: ~¥5,500 (HK students).'
+    },
+    highlights: {
+      'zh-CN': [
+        {emoji:'🎨', title:'IP采样', desc:'故宫+京剧+航天，深度采集文化素材'},
+        {emoji:'🤖', title:'AI实操', desc:'AI绘画工具+数字创作，专业技能教学'},
+        {emoji:'🎬', title:'视频创作', desc:'拍摄+剪辑+特效，完整短视频制作流程'},
+        {emoji:'📁', title:'升学Portfolio', desc:'全英文作品+国际证书，助力海外申请'}
+      ],
+      'zh-Hant': [
+        {emoji:'🎨', title:'IP採樣', desc:'故宮+京劇+航天，深度採集文化素材'},
+        {emoji:'🤖', title:'AI實操', desc:'AI繪畫工具+數字創作，專業技能教學'},
+        {emoji:'🎬', title:'視頻創作', desc:'拍攝+剪輯+特效，完整短視頻製作流程'},
+        {emoji:'📁', title:'升學Portfolio', desc:'全英文作品+國際證書，助力海外申請'}
+      ],
+      'en': [
+        {emoji:'🎨', title:'IP Sampling', desc:'Forbidden City + Peking Opera + space, deep cultural material collection'},
+        {emoji:'🤖', title:'AI Hands-on', desc:'AI painting tools + digital creation, professional skill training'},
+        {emoji:'🎬', title:'Video Production', desc:'Filming + editing + effects, complete short video workflow'},
+        {emoji:'📁', title:'Admissions Portfolio', desc:'All-English work + international certificate, boost overseas applications'}
+      ]
+    },
+    itinerary: {
+      'zh-CN': [
+        {day:'Day1', morning:'开营日', afternoon:'香港出发 → 抵京入住 开营仪式+破冰', exp:'发布"古韵北京创作冲刺"任务，团队组建与创意脑暴'},
+        {day:'Day2', morning:'故宫/天坛（文化IP采样）', afternoon:'AI创作工具实操工作坊', exp:'学习AI绘画创作工具，用AI生成第一张文化主题作品，专业导师1v1指导'},
+        {day:'Day3', morning:'戏曲采样（京剧/昆曲素材采集）', afternoon:'中国航天博物馆（模拟飞行体验）', exp:'收集数字创作素材，运用所学知识驱动AI工具创作，航天模拟飞行体验'},
+        {day:'Day4', morning:'首钢园/798艺术区', afternoon:'短视频创作工作坊', exp:'学习拍摄、剪辑、特效制作，拍摄创意视频素材，专业导演指导'},
+        {day:'Day5', morning:'港籍/优秀学子交流', afternoon:'作品创作冲刺', exp:'与在京港籍学长学姐交流，分享升学与成长经验，完成1-2分钟短视频作品'},
+        {day:'Day6', morning:'Demo Day', afternoon:'双语迷你电影节Demo Day，颁发国际研学证书 → 返港', exp:'现场展演全英文作品，专业评委点评与颁奖，产出可用于海外申请的Portfolio'}
+      ],
+      'zh-Hant': [
+        {day:'Day1', morning:'開營日', afternoon:'香港出發 → 抵京入住 開營儀式+破冰', exp:'發佈"古韻北京創作衝刺"任務，團隊組建與創意腦暴'},
+        {day:'Day2', morning:'故宮/天壇（文化IP採樣）', afternoon:'AI創作工具實操工作坊', exp:'學習AI繪畫創作工具，用AI生成第一張文化主題作品，專業導師1v1指導'},
+        {day:'Day3', morning:'戲曲採樣（京劇/崑曲素材採集）', afternoon:'中國航天博物館（模擬飛行體驗）', exp:'收集數字創作素材，運用所學知識驅動AI工具創作，航天模擬飛行體驗'},
+        {day:'Day4', morning:'首鋼園/798藝術區', afternoon:'短視頻創作工作坊', exp:'學習拍攝、剪輯、特效製作，拍攝創意視頻素材，專業導演指導'},
+        {day:'Day5', morning:'港籍/優秀學子交流', afternoon:'作品創作衝刺', exp:'與在京港籍學長學姐交流，分享升學與成長經驗，完成1-2分鐘短視頻作品'},
+        {day:'Day6', morning:'Demo Day', afternoon:'雙語迷你電影節Demo Day，頒發國際研學證書 → 返港', exp:'現場展演全英文作品，專業評委點評與頒獎，產出可用於海外申請的Portfolio'}
+      ],
+      'en': [
+        {day:'Day1', morning:'Opening Day', afternoon:'HK departure → Beijing arrival, opening ceremony & icebreaker', exp:'Launch "Heritage Beijing Creative Sprint" mission, team formation & creative brainstorm'},
+        {day:'Day2', morning:'Forbidden City / Temple of Heaven (cultural IP sampling)', afternoon:'AI creation tools hands-on workshop', exp:'Learn AI painting tools, generate first culture-themed AI artwork, professional tutor 1-on-1 guidance'},
+        {day:'Day3', morning:'Opera sampling (Peking Opera / Kunqu material collection)', afternoon:'China Space Museum (simulated flight experience)', exp:'Collect digital creation materials, apply knowledge to drive AI tools, space flight simulation'},
+        {day:'Day4', morning:'Shougang Park / 798 Art District', afternoon:'Short video creation workshop', exp:'Learn filming, editing, effects production, shoot creative video footage, professional director guidance'},
+        {day:'Day5', morning:'HK / outstanding student exchange', afternoon:'Creative sprint', exp:'Exchange with HK senior students in Beijing, share admissions & growth experiences, complete 1-2 min short video'},
+        {day:'Day6', morning:'Demo Day', afternoon:'Bilingual Mini Film Festival Demo Day, international certificate ceremony → return to HK', exp:'Live all-English showcase, professional judges review & awards, produce portfolio for overseas applications'}
+      ]
+    },
+    costs: {
+      'zh-CN': [
+        {cat:'往返交通', inc:'香港-北京直飞往返经济舱团队票'},
+        {cat:'住宿', inc:'5晚市区四星标准酒店标间（2人/间）'},
+        {cat:'餐饮', inc:'5早7正，中西餐结合，含特色餐+结营晚宴'},
+        {cat:'市内交通', inc:'30座正规旅游大巴，全程景点接送'},
+        {cat:'门票+创作', inc:'故宫美学采样+百度AI工具实操+航天模拟飞行+戏曲素材采集+短视频创作工坊+双语Portfolio指导+DemoDay结营展示'},
+        {cat:'师资', inc:'双语全程研学导师+数字媒体专业创作导师'},
+        {cat:'物料', inc:'双语研学证书+作品集物料+旅游意外险+全程饮用水'}
+      ],
+      'zh-Hant': [
+        {cat:'往返交通', inc:'香港-北京直飛往返經濟艙團隊票'},
+        {cat:'住宿', inc:'5晚市區四星標準酒店標間（2人/間）'},
+        {cat:'餐飲', inc:'5早7正，中西餐結合，含特色餐+結營晚宴'},
+        {cat:'市內交通', inc:'30座正規旅遊大巴，全程景點接送'},
+        {cat:'門票+創作', inc:'故宮美學採樣+百度AI工具實操+航天模擬飛行+戲曲素材採集+短視頻創作工坊+雙語Portfolio指導+DemoDay結營展示'},
+        {cat:'師資', inc:'雙語全程研學導師+數字媒體專業創作導師'},
+        {cat:'物料', inc:'雙語研學證書+作品集物料+旅遊意外險+全程飲用水'}
+      ],
+      'en': [
+        {cat:'Round-trip Transport', inc:'HK-Beijing direct round-trip economy group tickets'},
+        {cat:'Accommodation', inc:'5 nights city-center 4-star hotel (twin share)'},
+        {cat:'Meals', inc:'5 breakfasts + 7 meals, Chinese & Western, incl. specialty meal + closing dinner'},
+        {cat:'Local Transport', inc:'30-seat coach, full itinerary transfers'},
+        {cat:'Tickets & Creation', inc:'Forbidden City aesthetics sampling + Baidu AI tools workshop + space flight simulation + opera material collection + short video creation workshop + bilingual portfolio guidance + Demo Day showcase'},
+        {cat:'Staff', inc:'Bilingual full-time study tour tutor + digital media creation specialist'},
+        {cat:'Materials', inc:'Bilingual certificate + portfolio materials + travel insurance + drinking water'}
+      ]
+    },
+    benchmark: {
+      'zh-CN': [
+        {comp:'香港国际学校北京研学', price:'10,000-15,000港币（约9,300-13,900人民币）', cmp:'6天5晚，传统景点+高校参访', adv:'价格低25-50%，增加AI创作和Portfolio产出'},
+        {comp:'国际学生中国文化营', price:'8,000-12,000元（含机票）', cmp:'1-2周，语言+文化体验', adv:'价格相当，但科技含量和作品产出远超传统项目'},
+        {comp:'AI创作短期培训班', price:'3,000-5,000元/3天', cmp:'纯技能培训，无文化体验', adv:'6天研学+AI培训+Portfolio，性价比更高'}
+      ],
+      'zh-Hant': [
+        {comp:'香港國際學校北京研學', price:'10,000-15,000港幣（約9,300-13,900人民幣）', cmp:'6天5晚，傳統景點+高校參訪', adv:'價格低25-50%，增加AI創作和Portfolio產出'},
+        {comp:'國際學生中國文化營', price:'8,000-12,000元（含機票）', cmp:'1-2週，語言+文化體驗', adv:'價格相當，但科技含量和作品產出遠超傳統項目'},
+        {comp:'AI創作短期培訓班', price:'3,000-5,000元/3天', cmp:'純技能培訓，無文化體驗', adv:'6天研學+AI培訓+Portfolio，性價比更高'}
+      ],
+      'en': [
+        {comp:'HK Intl School Beijing Tour', price:'HK$10,000-15,000 (≈¥9,300-13,900)', cmp:'6D5N, traditional sights + uni visit', adv:'25-50% cheaper + AI creation & portfolio output'},
+        {comp:'Intl Student China Culture Camp', price:'¥8,000-12,000 (incl. airfare)', cmp:'1-2 weeks, language + culture', adv:'Comparable price but far superior tech content & portfolio output'},
+        {comp:'AI Creation Short Course', price:'¥3,000-5,000 / 3 days', cmp:'Pure skills, no cultural experience', adv:'6-day tour + AI training + portfolio, better value'}
+      ]
+    },
+    pricingStrategy: {
+      'zh-CN': '6,980元（含往返机票）定位中高端市场，低于香港同类研学团30-50%。港籍学生可申请教育局资助，资助后自费约5,500元。核心卖点是"一次研学，三重收获"：文化体验+技能学习+升学材料，对重视孩子国际教育发展的家长有极强吸引力。',
+      'zh-Hant': '6,980元（含往返機票）定位中高端市場，低於香港同類研學團30-50%。港籍學生可申請教育局資助，資助後自費約5,500元。核心賣點是"一次研學，三重收穫"：文化體驗+技能學習+升學材料，對重視孩子國際教育發展的家長有極強吸引力。',
+      'en': '¥6,980 (incl. round-trip airfare) targets the mid-to-high-end market, 30-50% cheaper than comparable HK study tours. HK students can apply for subsidy, reducing self-pay to ~¥5,500. Core value: "one tour, three gains" — cultural experience + skill learning + admissions portfolio, highly attractive to parents focused on international education.'
+    }
+  },
+  {
+    id: 'r4',
+    image: 'images/4_senior_temple_lake.jpg',
+    emoji: '🍵',
+    key: 'r4',
+    positioning: {
+      'zh-CN': '面向成人与老年群体的高品质慢享研学产品，独创"文化慢享+前沿科技"的全新模式。既满足朋友们对传统文化的喜爱，又让他们轻松体验最前沿的AI科技，全程低步行、慢节奏、高品质，重新定义中老年旅行体验。成团规模：20-30人/团，服务配比1:15，无政府资助，全额自费。',
+      'zh-Hant': '面向成人與老年群體的高品質慢享研學產品，獨創"文化慢享+前沿科技"的全新模式。既滿足朋友們對傳統文化的喜愛，又讓他們輕鬆體驗最前沿的AI科技，全程低步行、慢節奏、高品質，重新定義中老年旅行體驗。成團規模：20-30人/團，服務配比1:15，無政府資助，全額自費。',
+      'en': 'A premium relaxed-pace study tour for adults and seniors, featuring a unique "cultural leisure + cutting-edge tech" model. Satisfies love for traditional culture while enabling effortless exploration of frontier AI technology. Low walking, slow pace, high quality throughout — redefining the senior travel experience. Group size: 20-30, service ratio 1:15, no subsidy, fully self-funded.'
+    },
+    highlights: {
+      'zh-CN': [
+        {emoji:'🚶', title:'慢享节奏', desc:'低步行+午休+电瓶车，轻松不累'},
+        {emoji:'🤖', title:'科技体验', desc:'自动驾驶+AI创作，体验新鲜事物'},
+        {emoji:'🎭', title:'文化深度', desc:'非遗+京剧+园林，深度文化浸润'},
+        {emoji:'📸', title:'数字纪念', desc:'AI纪念册+古风照，留下美好回忆'}
+      ],
+      'zh-Hant': [
+        {emoji:'🚶', title:'慢享節奏', desc:'低步行+午休+電瓶車，輕鬆不累'},
+        {emoji:'🤖', title:'科技體驗', desc:'自動駕駛+AI創作，體驗新鮮事物'},
+        {emoji:'🎭', title:'文化深度', desc:'非遺+京劇+園林，深度文化浸潤'},
+        {emoji:'📸', title:'數字紀念', desc:'AI紀念冊+古風照，留下美好回憶'}
+      ],
+      'en': [
+        {emoji:'🚶', title:'Relaxed Pace', desc:'Low walking + afternoon naps + electric carts, easy and comfortable'},
+        {emoji:'🤖', title:'Tech Experience', desc:'Autonomous driving + AI creation, try something new'},
+        {emoji:'🎭', title:'Cultural Depth', desc:'Intangible heritage + Peking Opera + gardens, deep cultural immersion'},
+        {emoji:'📸', title:'Digital Memories', desc:'AI album + vintage-style photos, cherish beautiful memories'}
+      ]
+    },
+    itinerary: {
+      'zh-CN': [
+        {day:'Day1', morning:'抵达日', afternoon:'香港出发 → 抵京入住 老城漫游+欢迎晚宴', exp:'大巴直达入口，随时可在街区茶座休息；享受老北京迎宾晚宴；8:30后出发，不赶早'},
+        {day:'Day2', morning:'故宫博物院（精选美学路线）', afternoon:'百度Apollo/AI科技展厅', exp:'避开长线，专注中轴线与御花园；试乘无人驾驶汽车；AI生成古风艺术照/个人专属诗词；中午强制预留1.5-2小时午休'},
+        {day:'Day3', morning:'观赏玉雕、景泰蓝等国宝非遗', afternoon:'百年古戏楼+梅兰芳纪念馆', exp:'观赏京剧表演；可自愿参与简化版戏服试穿与脸谱手绘；798艺术区咖啡馆小憩'},
+        {day:'Day4', morning:'颐和园（长廊彩绘与湖光山色）', afternoon:'北京城市规划馆', exp:'全程统一乘坐观光电瓶车，分段停靠；杜绝连续环湖步行；解锁北京未来都市宏图'},
+        {day:'Day5', morning:'首钢园（科幻高炉与冬奥遗产）', afternoon:'AI个人专属纪念册预览', exp:'感受工业遗存与当代艺术碰撞；系统根据拍摄与打卡自动生成数字纪念册；弹性安排，累了就休息'},
+        {day:'Day6', morning:'返程日', afternoon:'欢送午宴 温馨返程返港', exp:'赠送《北京"古韵慢享"数字纪念册》；轻松用餐，不赶行程；送站直达机场'}
+      ],
+      'zh-Hant': [
+        {day:'Day1', morning:'抵達日', afternoon:'香港出發 → 抵京入住 老城漫遊+歡迎晚宴', exp:'大巴直達入口，隨時可在街區茶座休息；享受老北京迎賓晚宴；8:30後出發，不趕早'},
+        {day:'Day2', morning:'故宮博物院（精選美學路線）', afternoon:'百度Apollo/AI科技展廳', exp:'避開長線，專注中軸線與御花園；試乘無人駕駛汽車；AI生成古風藝術照/個人專屬詩詞；中午強制預留1.5-2小時午休'},
+        {day:'Day3', morning:'觀賞玉雕、景泰藍等國寶非遺', afternoon:'百年古戲樓+梅蘭芳紀念館', exp:'觀賞京劇表演；可自願參與簡化版戲服試穿與臉譜手繪；798藝術區咖啡館小憩'},
+        {day:'Day4', morning:'頤和園（長廊彩繪與湖光山色）', afternoon:'北京城市規劃館', exp:'全程統一乘坐觀光電瓶車，分段停靠；杜絕連續環湖步行；解鎖北京未來都市宏圖'},
+        {day:'Day5', morning:'首鋼園（科幻高爐與冬奧遺產）', afternoon:'AI個人專屬紀念冊預覽', exp:'感受工業遺存與當代藝術碰撞；系統根據拍攝與打卡自動生成數字紀念冊；彈性安排，累了就休息'},
+        {day:'Day6', morning:'返程日', afternoon:'歡送午宴 溫馨返程返港', exp:'贈送《北京"古韻慢享"數字紀念冊》；輕鬆用餐，不趕行程；送站直達機場'}
+      ],
+      'en': [
+        {day:'Day1', morning:'Arrival Day', afternoon:'HK departure → Beijing arrival, old city stroll + welcome dinner', exp:'Coach drops at entrance, rest at street-side teahouses anytime; enjoy old Beijing welcome banquet; depart after 8:30 AM, no rushing'},
+        {day:'Day2', morning:'Forbidden City Museum (curated aesthetics route)', afternoon:'Baidu Apollo / AI Tech Exhibition Hall', exp:'Skip long routes, focus on central axis & Imperial Garden; test-ride driverless car; AI-generated vintage-style portrait / personalized poetry; mandatory 1.5-2 hour afternoon rest'},
+        {day:'Day3', morning:'View jade carvings, cloisonné & other national heritage crafts', afternoon:'Century-old Opera House + Mei Lanfang Memorial', exp:'Enjoy Peking Opera performance; optional simplified costume dress-up & face painting; coffee break at 798 Art District café'},
+        {day:'Day4', morning:'Summer Palace (Long Corridor paintings & lakeside scenery)', afternoon:'Beijing Urban Planning Center', exp:'Unified electric cart transport throughout, segmented stops; no continuous lakeside walking; unlock Beijing\'s future city blueprint'},
+        {day:'Day5', morning:'Shougang Park (sci-fi blast furnace & Winter Olympic legacy)', afternoon:'AI personalized digital album preview', exp:'Experience industrial heritage meets contemporary art; system auto-generates digital album from photos & check-ins; flexible schedule, rest whenever tired'},
+        {day:'Day6', morning:'Departure Day', afternoon:'Farewell lunch → warm return to HK', exp:'Receive "Beijing Heritage Leisure" digital album; relaxed dining, no rushed schedule; direct transfer to airport'}
+      ]
+    },
+    costs: {
+      'zh-CN': [
+        {cat:'往返交通', inc:'香港-北京直飞往返经济舱团队票'},
+        {cat:'住宿', inc:'5晚市区舒适型四星酒店标间（低楼层）'},
+        {cat:'餐饮', inc:'5早7正，含老北京特色宴+茶歇+欢送午宴'},
+        {cat:'市内交通', inc:'30座正规旅游大巴，全程景点直达'},
+        {cat:'门票+体验', inc:'故宫成人票+精选路线讲解+百度AI体验+古风照生成+非遗国宝观赏+京剧演出+可选戏服体验+首钢园+798艺术区+颐和园联票+观光电瓶车'},
+        {cat:'服务人员', inc:'文化资深讲解+全程慢享服务领队'},
+        {cat:'物料', inc:'数字纪念册+旅游意外险+全程饮用水+休闲伴手礼'}
+      ],
+      'zh-Hant': [
+        {cat:'往返交通', inc:'香港-北京直飛往返經濟艙團隊票'},
+        {cat:'住宿', inc:'5晚市區舒適型四星酒店標間（低樓層）'},
+        {cat:'餐飲', inc:'5早7正，含老北京特色宴+茶歇+歡送午宴'},
+        {cat:'市內交通', inc:'30座正規旅遊大巴，全程景點直達'},
+        {cat:'門票+體驗', inc:'故宮成人票+精選路線講解+百度AI體驗+古風照生成+非遺國寶觀賞+京劇演出+可選戲服體驗+首鋼園+798藝術區+頤和園聯票+觀光電瓶車'},
+        {cat:'服務人員', inc:'文化資深講解+全程慢享服務領隊'},
+        {cat:'物料', inc:'數字紀念冊+旅遊意外險+全程飲用水+休閒伴手禮'}
+      ],
+      'en': [
+        {cat:'Round-trip Transport', inc:'HK-Beijing direct round-trip economy group tickets'},
+        {cat:'Accommodation', inc:'5 nights city-center comfortable 4-star hotel (twin share, lower floors)'},
+        {cat:'Meals', inc:'5 breakfasts + 7 meals, incl. old Beijing specialty banquet + tea break + farewell lunch'},
+        {cat:'Local Transport', inc:'30-seat coach, direct transfers to all venues'},
+        {cat:'Tickets & Experiences', inc:'Forbidden City adult ticket + curated route guide + Baidu AI experience + vintage photo generation + national heritage viewing + Peking Opera show + optional costume experience + Shougang Park + 798 Art District + Summer Palace combo ticket + electric sightseeing cart'},
+        {cat:'Service Staff', inc:'Senior cultural guide + full-time leisure service leader'},
+        {cat:'Materials', inc:'Digital album + travel insurance + drinking water + leisure gift set'}
+      ]
+    },
+    benchmark: {
+      'zh-CN': [
+        {comp:'香港北京老年游', price:'8,000-12,000港币（约7,400-11,100人民币）', cmp:'6天5晚，传统景点，赶行程', adv:'价格低6-37%，增加慢享保障和科技体验'},
+        {comp:'内地普通老年游', price:'2,980-4,980元（不含机票）', cmp:'6天5晚，传统景点', adv:'价格略高，但慢享保障和科技体验远超普通产品'},
+        {comp:'高端定制老年游', price:'15,000-20,000元（含机票）', cmp:'6天5晚，小团，高品质', adv:'价格低50-65%，性价比极高'}
+      ],
+      'zh-Hant': [
+        {comp:'香港北京老年遊', price:'8,000-12,000港幣（約7,400-11,100人民幣）', cmp:'6天5晚，傳統景點，趕行程', adv:'價格低6-37%，增加慢享保障和科技體驗'},
+        {comp:'內地普通老年遊', price:'2,980-4,980元（不含機票）', cmp:'6天5晚，傳統景點', adv:'價格略高，但慢享保障和科技體驗遠超普通產品'},
+        {comp:'高端定製老年遊', price:'15,000-20,000元（含機票）', cmp:'6天5晚，小團，高品質', adv:'價格低50-65%，性價比極高'}
+      ],
+      'en': [
+        {comp:'HK Beijing Senior Tour', price:'HK$8,000-12,000 (≈¥7,400-11,100)', cmp:'6D5N, traditional sights, rushed pace', adv:'6-37% cheaper + leisure assurance & tech experiences'},
+        {comp:'Mainland General Senior Tour', price:'¥2,980-4,980 (excl. airfare)', cmp:'6D5N, traditional sights', adv:'Higher price but leisure assurance & tech far superior'},
+        {comp:'Premium Custom Senior Tour', price:'¥15,000-20,000 (incl. airfare)', cmp:'6D5N, small group, high quality', adv:'50-65% cheaper, exceptional value'}
+      ]
+    },
+    pricingStrategy: {
+      'zh-CN': '6,980元（含往返机票）定位中高端老年游市场，高于普通老年团但低于高端定制团。核心竞争力在于"慢享保障+科技体验+数字纪念"的三重差异化，满足中老年群体"既想轻松玩、又想体验新鲜事物、还想留下美好回忆"的三重需求。',
+      'zh-Hant': '6,980元（含往返機票）定位中高端老年遊市場，高於普通老年團但低於高端定製團。核心競爭力在於"慢享保障+科技體驗+數字紀念"的三重差異化，滿足中老年群體"既想輕鬆玩、又想體驗新鮮事物、還想留下美好回憶"的三重需求。',
+      'en': '¥6,980 (incl. round-trip airfare) positions in the mid-to-high-end senior travel market — above standard senior tours but below premium custom tours. Core competitive edge: triple differentiation — "leisure assurance + tech experience + digital memories" — meeting seniors\' threefold desire to travel comfortably, try new things, and preserve beautiful memories.'
+    }
+  }
+];
+
+// ==================== RENDER CARDS ====================
+let currentLang = 'zh-CN';
+
+function t(key) {
+  return I18N[currentLang][key] || ZH_CN[key] || key;
+}
+
+function renderCards() {
+  const grid = document.getElementById('cardsGrid');
+  grid.innerHTML = routes.map(r => `
+    <div class="card" onclick="openModal('${r.id}')" data-route="${r.id}">
+      <img class="card-img" src="${r.image}" alt="${t(r.key+'_name')}" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22200%22><rect fill=%22%23ddd%22 width=%22400%22 height=%22200%22/><text x=%22200%22 y=%22100%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23999%22 font-size=%2216%22>${r.emoji} ${t(r.key+'_name')}</text></svg>'">
+      <div class="card-badge">${t(r.key+'_price')}</div>
+      <div class="card-body">
+        <div class="card-route">${t('col_route')}</div>
+        <div class="card-title">${r.emoji} ${t(r.key+'_name')}</div>
+        <div class="card-meta">
+          <span>👥 ${t(r.key+'_target')}</span>
+          <span>📅 ${t(r.key+'_duration')}</span>
+        </div>
+        <div class="card-price">${t(r.key+'_price')}</div>
+        <div class="card-subsidy"><span class="label">${t('col_subsidy_price')}：</span>${t(r.key+'_subsidy_price')}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ==================== MODAL ====================
+function openModal(routeId) {
+  const r = routes.find(x => x.id === routeId);
+  if (!r) return;
+  const lang = currentLang;
+
+  const highlightsHTML = (r.highlights[lang] || r.highlights['zh-CN']).map(h => `
+    <div class="highlight-item">
+      <span class="emoji">${h.emoji}</span>
+      <strong>${h.title}</strong>
+      <span>${h.desc}</span>
+    </div>
+  `).join('');
+
+  const itineraryHTML = (r.itinerary[lang] || r.itinerary['zh-CN']).map(d => `
+    <tr>
+      <td class="day">${d.day}</td>
+      <td>${d.morning}</td>
+      <td>${d.afternoon}</td>
+      <td>${d.exp}</td>
+    </tr>
+  `).join('');
+
+  const costsHTML = (r.costs[lang] || r.costs['zh-CN']).map(c => `
+    <tr><th>${c.cat}</th><td>${c.inc}</td></tr>
+  `).join('');
+
+  const benchmarkHTML = (r.benchmark[lang] || r.benchmark['zh-CN']).map(b => `
+    <tr>
+      <td>${b.comp}</td>
+      <td>${b.price}</td>
+      <td>${b.cmp}</td>
+      <td>${b.adv}</td>
+    </tr>
+  `).join('');
+
+  const labelPos = t('label_positioning');
+  const labelHL = t('label_highlights');
+  const labelIt = t('label_itinerary');
+  const labelCost = t('label_cost');
+  const labelBench = t('label_benchmark');
+  const labelPrice = t('label_pricing_strategy');
+  const labelDay = t('label_day');
+  const labelAM = t('label_morning');
+  const labelPM = t('label_afternoon');
+  const labelExp = t('label_experience');
+  const labelCat = t('label_category');
+  const labelInc = t('label_includes');
+  const labelComp = t('label_competitor');
+  const labelCompPrice = t('label_comp_price');
+  const labelCompCmp = t('label_comp_compare');
+  const labelCompAdv = t('label_comp_advantage');
+
+  document.getElementById('modalContent').innerHTML = `
+    <button class="modal-close" onclick="closeModal()">${t('close')}</button>
+    <img class="modal-img" src="${r.image}" alt="${t(r.key+'_name')}" onerror="this.style.display='none'">
+    <div class="modal-body">
+      <h2>${r.emoji} ${t(r.key+'_name')}</h2>
+      <p class="subtitle">${t(r.key+'_target')} · ${t(r.key+'_duration')} · ${t(r.key+'_price')}</p>
+      
+      <div class="modal-section">
+        <h3>📍 ${labelPos}</h3>
+        <p>${r.positioning[lang] || r.positioning['zh-CN']}</p>
+      </div>
+      
+      <div class="modal-section">
+        <h3>✨ ${labelHL}</h3>
+        <div class="highlights">${highlightsHTML}</div>
+      </div>
+      
+      <div class="modal-section">
+        <h3>📅 ${labelIt}</h3>
+        <div style="overflow-x:auto;">
+          <table class="it-table">
+            <thead><tr><th>${labelDay}</th><th>${labelAM}</th><th>${labelPM}</th><th>${labelExp}</th></tr></thead>
+            <tbody>${itineraryHTML}</tbody>
+          </table>
+        </div>
+      </div>
+      
+      <div class="modal-section">
+        <h3>💰 ${labelCost}</h3>
+        <table class="cost-table">${costsHTML}</table>
+      </div>
+      
+      <div class="modal-section">
+        <h3>📊 ${labelBench}</h3>
+        <div style="overflow-x:auto;">
+          <table class="it-table">
+            <thead><tr><th>${labelComp}</th><th>${labelCompPrice}</th><th>${labelCompCmp}</th><th>${labelCompAdv}</th></tr></thead>
+            <tbody>${benchmarkHTML}</tbody>
+          </table>
+        </div>
+      </div>
+      
+      <div class="modal-section">
+        <h3>💡 ${labelPrice}</h3>
+        <p>${r.pricingStrategy[lang] || r.pricingStrategy['zh-CN']}</p>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+
+// ==================== LANGUAGE SWITCH ====================
+document.getElementById('langSwitch').addEventListener('click', function(e) {
+  const btn = e.target.closest('.lang-btn');
+  if (!btn) return;
+  const lang = btn.dataset.lang;
+  if (lang === currentLang) return;
+
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  // Update all i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (key === 'hero_title') {
+      el.innerHTML = I18N[currentLang][key] || ZH_CN[key];
+    } else {
+      const text = I18N[currentLang][key] || ZH_CN[key] || key;
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+        el.placeholder = text;
+      } else {
+        el.textContent = text;
+      }
+    }
+  });
+
+  // Re-render cards
+  renderCards();
+
+  // Close modal if open (re-open with new lang would need re-click)
+  closeModal();
+});
+
+// ==================== INIT ====================
+renderCards();
+</script>
+</body>
+</html>
